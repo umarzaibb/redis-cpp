@@ -55,8 +55,9 @@ int main(int argc, char **argv) {
   int client_fd= accept(server_fd, (struct sockaddr *) &client_addr, (socklen_t *) &client_addr_len);
   std::cout << "Client connected\n";
 
+  //Response to every query by user
   const char* response= "+PONG\r\n";
-  send(client_fd, response, strlen(response), 0);
+  send(client_fd, response, strlen(response), 0); // response=starting address (first char) & strlen= end address of data & 0=no flag
   
   close(server_fd);
 
