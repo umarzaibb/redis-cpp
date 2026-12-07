@@ -60,22 +60,22 @@ int main(int argc, char **argv)
   int client_fd = accept(server_fd, (struct sockaddr *)&client_addr, (socklen_t *)&client_addr_len);
   std::cout << "Client connected\n";
 
+  //Reading multiple incoming commands
   char buffer[1024];
 
   while (true)
   {
     int bytes_received = recv(client_fd, buffer, sizeof(buffer), 0);
-    if (bytes_received <=0)
+    if (bytes_received == 0 || bytes_received == -1)
     {
       break;
     }
-    else{
+    else
+    {
       // Response to every query by user
       const char *response = "+PONG\r\n";
       send(client_fd, response, strlen(response), 0); // response=starting address (first char) & strlen= end address of data & 0=no flag
     }
-
-
   }
 
   close(server_fd);
