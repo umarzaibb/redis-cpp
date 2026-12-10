@@ -2,7 +2,7 @@
 #include <cstdlib>
 #include <string>
 #include <cstring>
-#include <unistd.h>
+#include <unistd.h>G
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <arpa/inet.h>
@@ -57,7 +57,8 @@ int main(int argc, char **argv)
 
   // Uncomment the code below to pass the first stage
 
-  int client_fd = accept(server_fd, (struct sockaddr *)&client_addr, (socklen_t *)&client_addr_len);
+  while(true) {
+    int client_fd = accept(server_fd, (struct sockaddr *)&client_addr, (socklen_t *)&client_addr_len);
   std::cout << "Client connected\n";
 
   //Reading multiple incoming commands
@@ -76,6 +77,9 @@ int main(int argc, char **argv)
       const char *response = "+PONG\r\n";
       send(client_fd, response, strlen(response), 0); // response=starting address (first char) & strlen= end address of data & 0=no flag
     }
+  }
+
+  close(client_fd);
   }
 
   close(server_fd);
